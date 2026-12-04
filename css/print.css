@@ -1,0 +1,21 @@
+@media print {
+    nav, footer, #mobileBottomNav, #mainNavHeader,
+    #errorFlashOverlay, #errorToastBanner, .no-print {
+        display: none !important;
+    }
+    body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+    }
+    #tabView-profile { display: block !important; padding: 0 !important; margin: 0 !important; }
+    #certificateCard {
+        border: 4px double #d97706 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        max-width: 100% !important;
+        page-break-inside: avoid;
+    }
+    .no-print-on-cert { display: none !important; }
+}

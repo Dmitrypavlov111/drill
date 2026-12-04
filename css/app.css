@@ -1,0 +1,138 @@
+/* =========================================
+   БАЗОВЫЙ СБРОС
+   ========================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
+html { scroll-behavior: smooth; }
+
+/* Фокус для доступности */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2.5px solid #d97706;
+    outline-offset: 2px;
+}
+
+/* =========================================
+   СТАЛЬНОЙ ПУЛЬТ NOV (не зависит от темы)
+   ========================================= */
+.nov-panel {
+    user-select: none;
+    background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 3px),
+        linear-gradient(135deg, #cfd6dc 0%, #b4bec8 32%, #dce2e7 50%, #9aa6b2 82%, #c2cbd4 100%);
+    color: #0f172a;
+    border: 3px solid #334155;
+    box-shadow:
+        inset 0 2px 5px rgba(255,255,255,0.85),
+        inset 0 -4px 8px rgba(15,23,42,0.45),
+        0 16px 36px rgba(0,0,0,0.55);
+}
+.nov-subpanel {
+    border: 1.5px solid #334155;
+    background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(15,23,42,0.08) 100%);
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.65), 0 1px 2px rgba(0,0,0,0.18);
+}
+.phenolic-tag {
+    background: linear-gradient(180deg, #1e293b 0%, #090d16 100%);
+    color: #f8fafc;
+    border: 1px solid #64748b;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), 0 1px 2px rgba(0,0,0,0.4);
+    letter-spacing: 0.06em;
+}
+
+/* --- Кнопки и лампы пульта --- */
+.ind-btn {
+    transition: all 0.1s ease;
+    border: 2px solid #1e293b;
+    box-shadow: 0 3px 0 #1e293b, inset 0 1px 2px rgba(255,255,255,0.4);
+}
+.ind-btn:active, .ind-btn.pressed {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #1e293b, inset 0 2px 4px rgba(0,0,0,0.4);
+}
+.alarm-lamp {
+    transition: all 0.15s ease;
+    border: 2px solid #334155;
+    background: #475569;
+    color: #cbd5e1;
+}
+.alarm-lamp.active-red {
+    background: #ef4444;
+    color: #ffffff;
+    border-color: #991b1b;
+    box-shadow: 0 0 14px #ef4444, inset 0 0 6px #fca5a5;
+    font-weight: 700;
+}
+.alarm-lamp.blink-red { animation: blinkRed 0.6s infinite alternate; }
+@keyframes blinkRed { 0% { opacity: 0.3; } 100% { opacity: 1; } }
+
+.lamp-green-on {
+    background: linear-gradient(180deg, #22c55e, #15803d) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 18px rgba(34,197,94,0.95), inset 0 1px 3px rgba(255,255,255,0.6) !important;
+}
+.lamp-red-on {
+    background: linear-gradient(180deg, #ef4444, #b91c1c) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 18px rgba(239,68,68,0.95), inset 0 1px 3px rgba(255,255,255,0.5) !important;
+}
+.lamp-yellow-on {
+    background: linear-gradient(180deg, #facc15, #eab308) !important;
+    color: #111827 !important;
+    box-shadow: 0 0 16px rgba(250,204,21,0.95), inset 0 1px 3px rgba(255,255,255,0.7) !important;
+}
+
+/* =========================================
+   СКРОЛЛБАР
+   ========================================= */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
+html.dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+/* =========================================
+   МЕНЮ
+   ========================================= */
+.menu-nav-card {
+    background-color: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    transition: all 0.15s ease;
+    color: #0f172a;
+}
+.menu-nav-card:hover {
+    background-color: #fffbeb;
+    border-color: #d97706;
+    transform: translateY(-1px);
+}
+.menu-nav-card.tab-active {
+    background-color: #fef3c7;
+    border: 2px solid #d97706;
+}
+html.dark .menu-nav-card { background-color: #1e293b; border-color: #334155; color: #f8fafc; }
+html.dark .menu-nav-card:hover { background-color: #334155; border-color: #fbbf24; }
+html.dark .menu-nav-card.tab-active { background-color: #334155; border: 2px solid #f59e0b; }
+
+/* =========================================
+   МОБИЛЬНАЯ НАВИГАЦИЯ
+   ========================================= */
+.mobile-tab { color: #64748b; transition: color 0.15s; }
+html.dark .mobile-tab { color: #94a3b8; }
+.mobile-tab.active { color: #d97706; }
+html.dark .mobile-tab.active { color: #fbbf24; }
+@media (max-width: 767px) { body { padding-bottom: 72px; } }
+
+/* =========================================
+   ОВЕРЛЕЙ ОШИБКИ
+   ========================================= */
+#errorFlashOverlay.flash-active {
+    opacity: 1;
+    background: radial-gradient(circle, rgba(220,38,38,0.1) 30%, rgba(220,38,38,0.6) 100%);
+    box-shadow: inset 0 0 90px rgba(239,68,68,0.9);
+    transition: opacity 0.2s;
+}
+#errorFlashOverlay.flash-yellow-active {
+    opacity: 1;
+    background: radial-gradient(circle, rgba(234,179,8,0.2) 30%, rgba(234,179,8,0.7) 100%);
+    box-shadow: inset 0 0 90px rgba(250,204,21,0.9);
+    transition: opacity 0.2s;
+}
